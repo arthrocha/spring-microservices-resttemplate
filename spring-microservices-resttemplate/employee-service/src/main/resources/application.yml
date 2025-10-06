@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: employee-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/gfgmicroservicesdemo
+    username: gfg
+    password: gfg
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    table: flyway_schema_history_employee
+    baseline-on-migrate: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /employee-service
